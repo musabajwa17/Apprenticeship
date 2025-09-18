@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>The Aspiring Legal Network</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!--swiper -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+ <!--//////////////////////// navbar ///////////////////////-->
+<nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 md:h-12 lg:h-16 w-auto" /> </div>
+
+    <ul class="hidden lg:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+        <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+
+
+    <div class="hidden lg:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <div class="lg:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+  <!--/////////////////////////// home content///////////////////////// -->
+  <div class="relative bg-white py-16 font-neuton">
+
+<!-- Top Right Image -->
+<img src="assets/stars.png" alt="Top Left"
+    class="absolute top-[1%] left-[10%] w-16 h-16 pointer-events-none select-none
+            sm:top-[1%] sm:left-[5%] sm:w-24 sm:h-24
+            md:top-[1%] md:left-[2%] md:w-20 md:h-20">
+
+<img src="assets/Starblack.png" alt="Top Right"
+    class="absolute top-[23%] right-[5%] w-[3rem] h-[3rem] pointer-events-none select-none
+            sm:top-[10%] sm:right-[10%] sm:w-24 sm:h-24
+            md:top-[5%] md:right-[2%] md:w-20 md:h-20">
+
+<img src="assets/blacko.png" alt="Bottom Left"
+    class="absolute bottom-[8%] left-[8%] w-16 h-16 pointer-events-none select-none
+            sm:bottom-[5%] sm:left-[10%] sm:w-24 sm:h-24
+            md:bottom-[2%] md:left-[2%] md:w-20 md:h-20">
+
+<img src="assets/staro.png" alt="Bottom Right"
+    class="absolute bottom-[5%] right-[7%] w-16 h-16 pointer-events-none select-none
+            sm:bottom-[3%] sm:right-[5%] sm:w-24 sm:h-24
+            md:bottom-[1%] md:right-[2%] md:w-20 md:h-20">
+
+
+  
+    <!-- Content -->
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-4xl mx-auto z-10 relative">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-black leading-tight mb-6">
+          PURSUE YOUR LEGAL<br />
+          <span id="animated-word" class="transition-opacity duration-500 ease-in-out text-[#FFDA0F]">
+            DREAMS
+          </span>
+          WITH CONFIDENCE
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-800 mb-10 leading-relaxed">
+          Join the Aspiring Legal Network - Get the support, tools, and guidance you need to
+          start your journey in law.
+        </p>
+  
+<div class="flex flex-col sm:flex-row justify-center items-center gap-4 md:gap-6">          
+  <a href="signup.html">
+            <button class="bg-white text-black border border-black py-3 px-6 rounded-full font-semibold hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-black text-base sm:text-lg">
+              Join The Community
+            </button>
+          </a>
+  
+          <a href="about.html">
+            <button class="bg-[#FFDA0F] text-black py-3 px-6 rounded-full font-semibold hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-base sm:text-lg">
+              Learn More
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+            <!--////////////////////// services //////////////////////-->
+            <section class="bg-white py-16">
+                <div class="container mx-auto px-4">
+                  <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">OUR SERVICES</h2>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg p-6 flex flex-col items-center justify-start border border-gray-200 hover:shadow-lg transition-shadow duration-300 text-center">
+                      <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-user-plus text-yellow-500 text-2xl"></i> </div>
+                      <h3 class="text-xl font-semibold text-gray-800 mb-2">Register</h3>
+                      <p class="text-gray-600">Mock interviews. Law firm insights. Career tools. Register now.</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex flex-col items-center justify-start border border-gray-200 hover:shadow-lg transition-shadow duration-300 text-center">
+                      <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-briefcase text-yellow-500 text-2xl"></i> </div>
+                      <h3 class="text-xl font-semibold text-gray-800 mb-2">Explore Opportunities</h3>
+                      <p class="text-gray-600">Explore legal opportunities from mock interviews to top firms.</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex flex-col items-center justify-start border border-gray-200 hover:shadow-lg transition-shadow duration-300 text-center">
+                      <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-file-alt text-yellow-500 text-2xl"></i> </div>
+                      <h3 class="text-xl font-semibold text-gray-800 mb-2">Apply</h3>
+                      <p class="text-gray-600">Submit your details to get started with tailored legal support.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              
+                  <!-- ///////////////////////grid section /////////////////-->
+                  <section class="bg-white">
+                    <!-- Application Tracker (Image Left) -->
+                    <div class="flex flex-col md:flex-row items-center w-full">
+                      <div class="md:w-1/2">
+                        <img src="assets/finaldash.png" alt="Application Tracker" class="w-full h-auto object-cover" />
+                      </div>
+                      <div class="md:w-1/2 p-8 flex flex-col justify-center items-start">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">APPLICATION TRACKER</h2>
+                        <p class="text-gray-600 mb-6">
+                          Our Apprenticeship Tracker is a simple tool for managing apprenticeship opportunities,
+                          allowing users to track stages like research, application, interviews, and offers.
+                        </p>
+                        <a href="#" class="border border-gray-300 text-black rounded-full px-6 py-3 font-semibold hover:bg-gray-100 transition-colors duration-200">View Tracker</a>
+                      </div>
+                    </div>
+                  
+                    <!-- Law Firm Profiles (Content Left) -->
+                    <div class="flex flex-col md:flex-row-reverse items-center w-full">
+                      <div class="md:w-1/2">
+                        <img src="assets/profiles.png" alt="Law Firm Profiles" class="w-full h-auto object-cover" />
+                      </div>
+                      <div class="md:w-1/2 p-8 flex flex-col justify-center items-start">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">LAW FIRM PROFILES</h2>
+                        <p class="font-bold">Get to Know the Firms</p>
+                        <p class="text-gray-600 mb-6">
+                         Our firm profiles give you a clear picture of what different law firms are like— <br> from their work and values to the areas of law they focus on. 
+                        </p>
+                        <a href="lawProfiles.html" class="border border-gray-300 text-black rounded-full px-6 py-3 font-semibold hover:bg-gray-100 transition-colors duration-200">View Profiles</a>
+                      </div>
+                    </div>
+                  
+                    <!-- Mock Interview (Image Left) -->
+                    <div class="flex flex-col md:flex-row items-center w-full">
+                      <div class="md:w-1/2">
+                        <img src="assets/mockkking.png" alt="Mock Interview" class="w-full h-auto object-cover" />
+                      </div>
+                      <div class="md:w-1/2 p-8 flex flex-col justify-center items-start">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">MOCK INTERVIEW</h2>
+                        <p class="font-bold">Practice with Legal Professionals</p>
+                        <p class="text-gray-600 mb-6">
+                          You’ll get the chance to do a mock interview with someone actually working in law. <br> It’s a great way to build confidence, get honest feedback, and see what real interviews are like.
+                        </p>
+                        <a href="interview.html" class="border border-gray-300 text-black rounded-full px-6 py-3 font-semibold hover:bg-gray-100 transition-colors duration-200">Apply Here</a>
+                      </div>
+                    </div>
+                  
+                    <!-- Resource Hub (Content Left) -->
+                    <div class="flex flex-col md:flex-row-reverse items-center w-full">
+                      <div class="md:w-1/2">
+                        <img src="assets/portion.png" alt="Law Firm Profiles" class="w-full max-w-3xl mx-auto h-auto object-cover" />
+                      </div>
+                      <div class="md:w-1/2 p-8 flex flex-col justify-center items-start">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">OUR RESOURCES HUB</h2>
+                        <p class="text-gray-600 mb-6">
+                         Our Resource Hub is full of useful content to help you through the legal career path— <br> from application tips and interview prep to guidance on building commercial awareness. <br> All shaped with input from current legal professionals.
+                        </p>
+                        <a href="lawProfiles.html" class="border border-gray-300 text-black rounded-full px-6 py-3 font-semibold hover:bg-gray-100 transition-colors duration-200">View More</a>
+                      </div>
+                    </div>
+                  </section>
+                  
+  
+  <!-- /////////////////// brands collaboration /////////////////-->
+  <!-- <section class="py-12">
+    <div class="max-w-screen-xl mx-auto px-2"> 
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-semibold text-gray-800">OUR PARTNERS</h2>
+      </div>
+  
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide flex justify-center items-center !p-0 !m-0">
+            <img src="assets/brands/brand1.png" alt="Brand 1" class="h-20 w-auto object-contain" />
+          </div>
+          <div class="swiper-slide flex justify-center items-center !p-0 !m-0">
+            <img src="assets/brands/brand2.png" alt="Brand 2" class="h-20 w-auto object-contain" />
+          </div>
+          <div class="swiper-slide flex justify-center items-center !p-0 !m-0">
+            <img src="assets/brands/brand4.png" alt="Brand 3" class="h-20 w-auto object-contain" />
+          </div>
+          <div class="swiper-slide flex justify-center items-center !p-0 !m-0">
+            <img src="assets/brands/brand5.png" alt="Brand 4" class="h-20 w-auto object-contain" />
+          </div>
+          <div class="swiper-slide flex justify-center items-center !p-0 !m-0">
+            <img src="assets/brands/brand6.png" alt="Brand 5" class="h-20 w-auto object-contain" />
+          </div>
+         
+        </div>
+      </div>
+    </div>
+  </section> -->
+  
+  
+               <!--////////////////////////////// testimonials section/////////////////////// -->
+               <section class=" py-16">
+                <div class="container mx-auto px-4">
+                  <div class="text-center mb-12">
+                    <h2 class="text-3xl font-semibold text-gray-800 mb-4">OUR TESTIMONIALS</h2>
+                    <p class="text-gray-600">Trusted by Clients Worldwide</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between border border-gray-200">
+                      <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center">
+                              <!-- Filled star 1 -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                            </div>
+                          
+                            <button class="bg-gray-200 rounded-full p-2">
+                                <i class="fas fa-thumbs-up text-black-500 text-xl"></i>
+                              </button>
+                              
+                          </div>
+                          
+                        <p class="text-gray-700 mb-4">
+                          I really valued how approachable and supportive the ALN Team was throughout the mock interview. The questions felt realistic and well-structured, and the feedback I was given afterwards was clear and constructive. It helped me pinpoint areas to improve while also boosting my confidence. I especially appreciated the tips on commercial awareness and tailoring my answers back to being a solicitor apprentice, which gave me a new perspective on how to approach that part of the process.
+
+                        </p>
+                      </div>
+                      <div class="flex items-center mt-4 bg-black rounded-b-lg p-2">
+                        <!-- <div class="w-10 h-10 rounded-full bg-black mr-3 overflow-hidden">
+                            <img src="assets/review.png" alt="Review Image" class="w-full h-full object-cover">
+                          </div> -->
+                          
+                        <div>
+                          <p class="text-sm font-semibold text-white">Isabelle Adams</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between border border-gray-200">
+                      <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center">
+                              <!-- Filled star 1 -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <!-- Filled star 2 -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <!-- Empty stars -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                            12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                         </svg>
+                          
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                         fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                       12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                          
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                  12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+               </svg>
+                            </div>
+                          
+                            <button class="bg-gray-200 rounded-full p-2">
+                                <i class="fas fa-thumbs-up text-black-500 text-xl"></i>
+                              </button>
+                              
+                          </div>
+                          
+                        <p class="text-gray-700 mb-4">
+                          Nathania was a really positive interviewer and she constantly reassured me when I found myself struggling through difficult questions. I found the entire mock interview quite enjoyable as well as really educational. Her background as a current Solicitor Apprentice was definitely helpful when giving me common and even niche questions. I'd recommend this to anyone who is looking to get real insights into the interview process and are looking to improve both the delivery and also the content of their interview answers. 
+                        </p>
+                      </div>
+                      <div class="flex items-center mt-4 bg-black rounded-b-lg p-2">
+                        <!-- <div class="w-10 h-10 rounded-full bg-black mr-3 overflow-hidden">
+                            <img src="assets/review.png" alt="Review Image" class="w-full h-full object-cover">
+                          </div> -->
+                          
+                        <div>
+                          <p class="text-sm font-semibold text-white"> Muhammad-Yasin</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-between border border-gray-200">
+                      <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center">
+                              <!-- Filled star 1 -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <!-- Filled star 2 -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                   fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                                 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              </svg>
+                          
+                              <!-- Empty stars -->
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                            12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                         </svg>
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                         fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                       12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                          
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-star text-yellow-500">
+                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 
+                                  12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+               </svg>
+                            </div>
+                          
+                            <button class="bg-gray-200 rounded-full p-2">
+                                <i class="fas fa-thumbs-up text-black-500 text-xl"></i>
+                              </button>
+                              
+                          </div>
+                          
+                        <p class="text-gray-700 mb-4">
+                          Georgia was a great interviewer even when I got nervous or felt like I messed up she was very nice and helpful with allowing me to develop my answers.
+                        </p>
+                      </div>
+                      <div class="flex items-center mt-4 bg-black rounded-b-lg p-2">
+                        <!-- <div class="w-10 h-10 rounded-full bg-black mr-3 overflow-hidden">
+                            <img src="assets/review.png" alt="Review Image" class="w-full h-full object-cover">
+                          </div> -->
+                          
+                        <div>
+                          <p class="text-sm font-semibold text-white">Affan Khan </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <!--/////////////// social icons //////////////////-->
+              <section class="bg-[#FFFADD] py-12">
+                <div class="container mx-auto px-4 text-center">
+                  <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-800 mb-4">
+                    VISIT US ON OUR SOCIAL MEDIA PAGE
+                  </h2>
+                   <p class="text-gray-600 mb-8">Follow these points step-by-step</p>
+                  <div class="flex justify-center items-center space-x-6">
+                    <a href="#" aria-label="Facebook" class="hover:opacity-75 transition-opacity">
+                      <i class="fab fa-facebook-square text-3xl text-blue-600"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:opacity-75 transition-opacity">
+                      <i class="fab fa-twitter-square text-3xl text-blue-400"></i>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="hover:opacity-75 transition-opacity">
+                      <i class="fab fa-linkedin text-3xl text-blue-800"></i>
+                    </a>
+                  </div>
+                </div>
+              </section>
+              <!--////////////////// footer section ////////////////-->
+              <footer class="bg-[#FFDA0F] py-6">
+                <div class="container mx-auto px-4 text-center">
+                  
+                  <!-- Logo -->
+                  <div class="mb-4">
+                    <img src="assets/logo.png" alt="Aspiring Legal Network Logo" class="h-12 mx-auto">
+                  </div>
+              
+                  <!-- Navigation Links -->
+                  <nav class="mb-6">
+                    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm sm:text-base">
+                      <li><a href="index.html" class="text-gray-700 hover:text-gray-900 transition-colors">Home</a></li>
+                      <li><a href="lawProfiles.html" class="text-gray-700 hover:text-gray-900 transition-colors">Law Firm Profiles</a></li>
+                      <li><a href="about.html" class="text-gray-700 hover:text-gray-900 transition-colors">About Us</a></li>
+                      <li><a href="interview.html" class="text-gray-700 hover:text-gray-900 transition-colors">Mock Interview</a></li>
+                      <li><a href="faqs.html" class="text-gray-700 hover:text-gray-900 transition-colors">FAQs</a></li>
+                    </ul>
+                  </nav>
+              
+                  <!-- Email -->
+                  <div class="text-gray-700 text-sm mb-6">
+                    <a href="mailto:aspiringlegalnetwork@gmail.com" class="hover:text-gray-900 transition-colors">
+                      adminaspiringlegalnetwork@gmail.com
+                    </a>
+                  </div>
+              
+                  <!-- Social Icons -->
+                  <div class="flex justify-center space-x-4 sm:space-x-6 text-lg sm:text-xl text-black-700">
+                    <a href="#" aria-label="Facebook" class="hover:text-black transition-colors">
+                      <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:text-black transition-colors">
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="hover:text-black transition-colors">
+                      <i class="fab fa-youtube"></i>
+                    </a>
+                  </div>
+              
+                </div>
+              </footer>
+              
+              <footer class="bg-white border-t border-gray-200 py-4 px-6 flex justify-between items-center text-sm text-gray-700 hover:underline">
+                <div>
+                  The Aspiring Legal Network | 2025
+                </div>
+                <div class="flex space-x-4">
+                  <a href="privacyPolicy.html" class="hover:text-gray-700">Privacy Policy</a>
+                </div>
+              </footer>
+              <!-- coookies -->
+              <div id="cookieConsent" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="relative bg-white rounded-lg shadow-lg max-w-md w-full p-6">
+    <button id="cookieCloseBtn" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 focus:outline-none">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="text-center">
+      <h2 class="text-lg font-semibold text-gray-800 mb-4">Privacy Preference Center</h2>
+      <p class="text-sm text-gray-600 mb-4">
+        When you visit any website, it may store or retrieve information on your browser, mostly in the form of cookies. This information might be about you, your preferences or your device and is mostly used to make the site work as you expect it to.
+      </p>
+      <div class="flex flex-col sm:flex-row sm:space-x-2 justify-center">
+        <button id="allowAllBtn" class="bg-black text-white rounded-md py-2 px-4 text-sm hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 mb-2 sm:mb-0">
+          Allow All
+        </button>
+        <button id="declineBtn" class="bg-gray-200 text-gray-800 rounded-md py-2 px-4 text-sm hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 mb-2 sm:mb-0">
+          Decline unnecessary cookies
+        </button>
+      </div>
+      <button class="mt-4 text-sm text-blue-600 hover:underline focus:outline-none">
+        Manage Consent Preferences
+      </button>
+      <button class="mt-2 text-xs text-blue-600 hover:underline focus:outline-none block">
+        Learn More
+      </button>
+    </div>
+  </div>
+</div>
+
+  <script src="js/script.js"></script>
+<!-- swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</body>
+</html>

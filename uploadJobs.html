@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/userDashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@tailwindcss/browser@latest"></script>
+  
+</head>
+<body class="bg-gray-100">
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-button fixed top-2 left-4 z-50 bg-white p-2 rounded-md shadow-md md:hidden">
+        <i class="fas fa-bars text-gray-800"></i>
+    </button>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay"></div>
+
+    <div class="flex flex-col md:flex-row h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar bg-[#F8F9FA] text-white w-64 p-4">
+            <div class="mb-8 flex justify-between items-center">
+                <img src="assets/logo.png" alt="Logo" class="h-12">
+                <button class="close-sidebar md:hidden text-gray-800">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="userDashboard.html" class="text-gray-800 block px-4 py-2 rounded-md hover:bg-yellow-600 ">
+                    <i class="fas fa-home-alt mr-2"></i> Dashboard
+                </a>
+               
+                <a href="uploadJobs.html" class="text-gray-800 block px-4 py-2 rounded-md hover:bg-yellow-600 active:bg-yellow-700 font-semibold active">
+                    <i class="fas fa-upload mr-2"></i> Upload Jobs
+                </a>
+                  <a href="application.html" class="text-gray-800 block px-4 py-2 rounded-md hover:bg-yellow-600">
+                    <i class="fas fa-file-upload mr-2"></i> Open Applications
+                </a>
+                <a href="#" class="text-gray-800 block px-4 py-2 rounded-md hover:bg-yellow-600">
+                    <i class="fas fa-user-graduate mr-2"></i> Ask an Apprentice
+                </a>
+                
+                <span class="text-gray-800 block px-4 py-2 text-gray-200 font-semibold mt-4">ACCOUNT PAGES</span>
+                <a href="profile.html" class="text-gray-800 block px-4 py-2 rounded-md hover:bg-yellow-600">
+                    <i class="fas fa-user-circle mr-2"></i> Profile
+                </a>
+                <a href="#" class="text-gray-800 block px-4 py-2 rounded-md hover:bg-yellow-600">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </a>
+            </nav>
+            <div class="bg-yellow-400 rounded-xl p-6 mt-4 md:mt-40">
+                <div class="flex items-center mb-4">
+                    <div class="bg-yellow-500 text-white rounded-full h-8 w-8 flex items-center justify-center mr-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-help-circle"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Need help?</h2>
+                </div>
+                <p class="text-gray-700 mb-4">Please check our docs</p>
+                <a href="#" class="bg-gray-800 text-white rounded-full px-6 py-2 text-sm font-semibold hover:bg-gray-700 transition-colors duration-200">
+                    DOCUMENTATION
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8 overflow-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start mb-8 gap-4">
+                <!-- Left Side: Dashboard link -->
+                <div>
+                    <a href="#" class="text-2xl md:text-3xl font-semibold text-gray-600 hover:underline dark:text-gray-400">Dashboard</a>
+                </div>
+            
+                <!-- Right Side: Search and Filters -->
+                <div class="flex flex-col gap-4 w-full md:w-auto">
+                    <!-- Search Area -->
+                    <div class="flex items-center gap-4 w-full">
+                        <!-- Search Input with Icon -->
+                        <div class="relative flex-1">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="search"
+                                placeholder="Search..."
+                                class="pl-10 pr-4 py-2 w-full border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                            />
+                        </div>
+
+                        <!-- Settings and Notification Icons -->
+                        <div class="flex gap-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-cog text-xl"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-bell text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Filter and Button -->
+                    <div class="flex flex-col sm:flex-row gap-4 w-full">
+                        <div class="relative flex-1">
+                            <!-- Custom Filter Dropdown Button -->
+                            <button id="filter-button" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white flex items-center justify-between">
+                                Filters
+                                <svg class="h-5 w-5 text-gray-400 ml-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 011.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        
+                            <!-- Custom Dropdown Menu -->
+                            <div id="filter-dropdown" class="hidden absolute bg-white shadow-md w-full sm:w-96 p-4 rounded-md mt-2 border border-gray-300 z-10">
+                                <h3 class="text-xl font-semibold mb-4">Filters</h3>
+                        
+                                <!-- Location Section -->
+                                <div class="mb-4">
+                                    <label for="location" class="block text-sm font-medium text-gray-700">Location</label>
+                                    <input type="text" id="location" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white" placeholder="Enter Location">
+                                </div>
+                        
+                                <!-- Salary Section -->
+                                <div class="mb-4">
+                                    <label for="salary" class="block text-sm font-medium text-gray-700">Salary</label>
+                                    <input type="number" id="salary" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white" placeholder="Enter Salary">
+                                </div>
+                        
+                                <!-- Status Section -->
+                                <div class="mb-4">
+                                    <p class="text-sm font-medium text-gray-700">Status</p>
+                                    <div class="flex items-center mb-2">
+                                        <input type="radio" id="researching" name="status" value="Researching Firm" class="mr-2">
+                                        <label for="researching" class="text-sm">Researching Firm</label>
+                                    </div>
+                                    <div class="flex items-center mb-2">
+                                        <input type="radio" id="interview" name="status" value="Interview Scheduled" class="mr-2">
+                                        <label for="interview" class="text-sm">Interview Scheduled</label>
+                                    </div>
+                                    <div class="flex items-center mb-2">
+                                        <input type="radio" id="hired" name="status" value="Hired" class="mr-2">
+                                        <label for="hired" class="text-sm">Hired</label>
+                                    </div>
+                                    <div class="flex items-center mb-2">
+                                        <input type="radio" id="rejected" name="status" value="Rejected" class="mr-2">
+                                        <label for="rejected" class="text-sm">Rejected</label>
+                                    </div>
+                                </div>
+                        
+                                <!-- See More Section -->
+                                <div class="mb-4">
+                                    <button id="see-more-button" class="text-blue-600 text-sm">See More</button>
+                                    <div id="additional-filters" class="hidden mt-2 space-y-2">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="filter-1" class="mr-2">
+                                            <label for="filter-1" class="text-sm">Additional Filter Option 1</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="filter-2" class="mr-2">
+                                            <label for="filter-2" class="text-sm">Additional Filter Option 2</label>
+                                        </div>
+                                    </div>
+                                </div>
+                        
+                                <!-- Apply Filters Button -->
+                                <div class="flex justify-end">
+                                    <button id="apply-filters" class="bg-[#FFDA0F] hover:bg-yellow-300 text-black py-2 px-4 rounded-md">Apply Filters</button>
+                                </div>
+                            </div>
+                        </div>
+            
+                       <!-- Upload Jobs Button -->
+                     <button id="upload-jobs-button"
+                       class="bg-[#FFDA0F] hover:bg-yellow-500 text-black py-2 px-4 rounded-md shadow-md flex items-center justify-center">
+                      <i class="fas fa-upload mr-2"></i>
+                        Upload Jobs
+                    </button>
+
+                      <!-- Modal container -->
+                            <div id="upload-modal-container"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table for desktop -->
+            <div class="bg-white rounded-md shadow-md overflow-x-auto mobile-hidden">
+                <table class="min-w-full">
+                    <thead class="bg-gray-50 table-header-group">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Logo</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Job Position</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">URL for Original Posting</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Job Description</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Repeat this row for each item -->
+                        <tr class="table-row">
+                           <td class="px-6 py-4 whitespace-nowrap">
+                             <img src="assets/firm.png" alt="Alpha Tech Logo" class="h-8 w-8 rounded" />
+                              </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Eldon Titkoff</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">alpha tech</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">704.555.0127</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">http///hire me</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">helo...........</td>
+
+                            
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <!-- More options dropdown -->
+                                <div class="hidden more-options-dropdown">
+                                    <a href="#" onclick="editItem(event)">Edit</a>
+                                    <a href="#" onclick="deleteItem(event)">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                          <!-- Repeat this row for each item -->
+                          <tr class="table-row">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                             <img src="assets/firm.png" alt="Alpha Tech Logo" class="h-8 w-8 rounded" />
+                              </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Eldon Titkoff</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">alpha tech</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">704.555.0127</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">http///hire me</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">helo...........</td>
+
+                            
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <!-- More options dropdown -->
+                                <div class="hidden more-options-dropdown">
+                                    <a href="#" onclick="editItem(event)">Edit</a>
+                                    <a href="#" onclick="deleteItem(event)">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                          <!-- Repeat this row for each item -->
+                          <tr class="table-row">
+                           <td class="px-6 py-4 whitespace-nowrap">
+                             <img src="assets/firm.png" alt="Alpha Tech Logo" class="h-8 w-8 rounded" />
+                              </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Eldon Titkoff</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">alpha tech</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">704.555.0127</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">http///hire me</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">helo...........</td>
+
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <!-- More options dropdown -->
+                                <div class="hidden more-options-dropdown">
+                                    <a href="#" onclick="editItem(event)">Edit</a>
+                                    <a href="#" onclick="deleteItem(event)">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                          <!-- Repeat this row for each item -->
+                          <tr class="table-row">
+                           <td class="px-6 py-4 whitespace-nowrap">
+                             <img src="assets/firm.png" alt="Alpha Tech Logo" class="h-8 w-8 rounded" />
+                              </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Eldon Titkoff</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">alpha tech</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">704.555.0127</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">http///hire me</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">helo...........</td>
+
+                            
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <!-- More options dropdown -->
+                                <div class="hidden more-options-dropdown">
+                                    <a href="#" onclick="editItem(event)">Edit</a>
+                                    <a href="#" onclick="deleteItem(event)">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Repeat more rows as needed -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Mobile-friendly list view -->
+            <div class="bg-white rounded-md shadow-md block lg:hidden">
+                <div class="divide-y divide-gray-200">
+                    <!-- Repeat this card for each item -->
+                    <div class="p-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                               
+                                <div>
+                                    <h3 class="text-sm font-medium text-gray-900">Eldon Titkoff</h3>
+                                    <p class="text-sm text-gray-500">Job Position</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-medium text-gray-900">helo.............</p>
+                               
+                            </div>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">Company: 704.555.0127</p>
+                                <p class="text-sm text-gray-500">Location: 704.555.0127</p>
+                            </div>
+                            <div class="relative">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <div class="hidden more-options-dropdown absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+                                    <div class="py-1">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="editItem(event)">Edit</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="deleteItem(event)">Delete</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- Repeat this card for each item -->
+                    <div class="p-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                               
+                                <div>
+                                    <h3 class="text-sm font-medium text-gray-900">Eldon Titkoff</h3>
+                                    <p class="text-sm text-gray-500">Job Position</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-medium text-gray-900">helo..........</p>
+                                
+                            </div>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">Company: 704.555.0127</p>
+                                <p class="text-sm text-gray-500">Location: 704.555.0127</p>
+                            </div>
+                            <div class="relative">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <div class="hidden more-options-dropdown absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+                                    <div class="py-1">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="editItem(event)">Edit</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="deleteItem(event)">Delete</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+          
+                    <!-- Repeat this card for each item -->
+                    <div class="p-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                               
+                                <div>
+                                    <h3 class="text-sm font-medium text-gray-900">Eldon Titkoff</h3>
+                                    <p class="text-sm text-gray-500">Job Position</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-medium text-gray-900">Helo.............</p>
+                                
+                            </div>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">Company: 704.555.0127</p>
+                                <p class="text-sm text-gray-500">Location: 704.555.0127</p>
+                            </div>
+                            <div class="relative">
+                                <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <div class="hidden more-options-dropdown absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+                                    <div class="py-1">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="editItem(event)">Edit</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="deleteItem(event)">Delete</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+          <!-- Repeat this card for each item -->
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+                <div class="flex items-center">
+                   
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-900">Eldon Titkoff</h3>
+                        <p class="text-sm text-gray-500">Job Position</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-medium text-gray-900">Helo.........</p>
+                   
+                </div>
+            </div>
+            <div class="mt-3 flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-500">Company: 704.555.0127</p>
+                    <p class="text-sm text-gray-500">Location: 704.555.0127</p>
+                </div>
+                <div class="relative">
+                    <a href="#" class="text-gray-500 hover:text-gray-700 more-options-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="19" cy="12" r="1"></circle>
+                            <circle cx="5" cy="12" r="1"></circle>
+                        </svg>
+                    </a>
+                    <div class="hidden more-options-dropdown absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+                        <div class="py-1">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="editItem(event)">Edit</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="deleteItem(event)">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/userDashboard.js"></script>
+    <script src="js/uploadJobs.js"></script>
+</body>
+</html>

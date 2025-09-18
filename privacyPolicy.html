@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>The Aspiring Legal Network</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!--swiper -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+ <!--//////////////////////// navbar ///////////////////////-->
+<nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 md:h-12 lg:h-16 w-auto" /> </div>
+
+    <ul class="hidden lg:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+        <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+
+
+    <div class="hidden lg:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <div class="lg:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+  <!--/////////////////////////// home content///////////////////////// -->
+ <div class="min-h-screen flex items-center justify-center px-4 py-12 bg-gray-50">
+  <div class="w-full max-w-4xl bg-white rounded-lg shadow-md p-6">
+    <h2 class="text-2xl font-semibold mb-4">Privacy Policy</h2>
+
+    <div class="h-[32rem] overflow-y-scroll pr-2 border border-gray-200 rounded-md p-4 text-sm text-gray-700 scrollbar-thin scrollbar-thumb-yellow-400 scrollbar-track-gray-100">
+      <p><strong>Who we are</strong><br />
+        Our website address is: https://aspiringlegalnetwork.co.uk.
+      </p>
+
+      <p class="mt-4"><strong>Comments</strong><br />
+        When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection.
+        <br /><br />
+        An anonymized string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service privacy policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment.
+      </p>
+
+      <p class="mt-4"><strong>Media</strong><br />
+        If you upload images to the website, you should avoid uploading images with embedded location data (EXIF GPS) included. Visitors to the website can download and extract any location data from images on the website.
+      </p>
+
+      <p class="mt-4"><strong>Cookies</strong><br />
+        If you leave a comment on our site you may opt-in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.
+        <br /><br />
+        If you visit our login page, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser.
+        <br /><br />
+        When you log in, we will also set up several cookies to save your login information and your screen display choices. Login cookies last for two days, and screen options cookies last for a year. If you select "Remember Me", your login will persist for two weeks. If you log out of your account, the login cookies will be removed.
+        <br /><br />
+        If you edit or publish an article, an additional cookie will be saved in your browser. This cookie includes no personal data and simply indicates the post ID of the article you just edited. It expires after 1 day.
+      </p>
+
+      <p class="mt-4"><strong>Embedded content from other websites</strong><br />
+        Articles on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.
+        <br /><br />
+        These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content, including tracking your interaction with the embedded content if you have an account and are logged in to that website.
+      </p>
+
+      <p class="mt-4"><strong>Who we share your data with</strong><br />
+        If you request a password reset, your IP address will be included in the reset email.
+      </p>
+
+      <p class="mt-4"><strong>How long we retain your data</strong><br />
+        If you leave a comment, the comment and its metadata are retained indefinitely. This is so we can recognize and approve any follow-up comments automatically instead of holding them in a moderation queue.
+        <br /><br />
+        For users that register on our website (if any), we also store the personal information they provide in their user profile. All users can see, edit, or delete their personal information at any time (except they cannot change their username). Website administrators can also see and edit that information.
+      </p>
+
+      <p class="mt-4"><strong>What rights you have over your data</strong><br />
+        If you have an account on this site, or have left comments, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.
+      </p>
+
+      <p class="mt-4"><strong>Where your data is sent</strong><br />
+        Visitor comments may be checked through an automated spam detection service.
+      </p>
+    </div>
+
+    <div class="flex items-start mt-4 space-x-2">
+      <input type="checkbox" id="agree" class="mt-1 accent-yellow-500" onchange="toggleAcceptButton()" />
+      <label for="agree" class="text-sm text-gray-700">
+        I confirm that I have read and accept the privacy policy.
+      </label>
+    </div>
+
+    <div class="flex justify-end mt-6 space-x-4">
+      <button class="text-gray-500 hover:text-black text-sm font-medium">Cancel</button>
+      <button id="acceptBtn" disabled class="bg-yellow-400 text-white px-5 py-2 rounded font-medium opacity-50 cursor-not-allowed">
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleAcceptButton() {
+    const checkbox = document.getElementById("agree");
+    const acceptBtn = document.getElementById("acceptBtn");
+
+    if (checkbox.checked) {
+      acceptBtn.disabled = false;
+      acceptBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      acceptBtn.classList.add("hover:bg-yellow-500");
+    } else {
+      acceptBtn.disabled = true;
+      acceptBtn.classList.add("opacity-50", "cursor-not-allowed");
+      acceptBtn.classList.remove("hover:bg-yellow-500");
+    }
+  }
+</script>
+
+              
+              <!--////////////////// footer section ////////////////-->
+              <footer class="bg-[#FFDA0F] py-6">
+                <div class="container mx-auto px-4 text-center">
+                  
+                  <!-- Logo -->
+                  <div class="mb-4">
+                    <img src="assets/logo.png" alt="Aspiring Legal Network Logo" class="h-12 mx-auto">
+                  </div>
+              
+                  <!-- Navigation Links -->
+                  <nav class="mb-6">
+                    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm sm:text-base">
+                      <li><a href="index.html" class="text-gray-700 hover:text-gray-900 transition-colors">Home</a></li>
+                      <li><a href="lawProfiles.html" class="text-gray-700 hover:text-gray-900 transition-colors">Law Firm Profiles</a></li>
+                      <li><a href="about.html" class="text-gray-700 hover:text-gray-900 transition-colors">About Us</a></li>
+                      <li><a href="interview.html" class="text-gray-700 hover:text-gray-900 transition-colors">Mock Interview</a></li>
+                      <li><a href="faqs.html" class="text-gray-700 hover:text-gray-900 transition-colors">FAQs</a></li>
+                    </ul>
+                  </nav>
+              
+                  <!-- Email -->
+                  <div class="text-gray-700 text-sm mb-6">
+                    <a href="mailto:aspiringlegalnetwork@gmail.com" class="hover:text-gray-900 transition-colors">
+                      adminaspiringlegalnetwork@gmail.com
+                    </a>
+                  </div>
+              
+                  <!-- Social Icons -->
+                  <div class="flex justify-center space-x-4 sm:space-x-6 text-lg sm:text-xl text-black-700">
+                    <a href="#" aria-label="Facebook" class="hover:text-black transition-colors">
+                      <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:text-black transition-colors">
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="hover:text-black transition-colors">
+                      <i class="fab fa-youtube"></i>
+                    </a>
+                  </div>
+              
+                </div>
+              </footer>
+              
+              <footer class="bg-white border-t border-gray-200 py-4 px-6 flex justify-between items-center text-sm text-gray-500">
+                <div>
+                  The Aspiring Legal Network | 2025
+                </div>
+                <div class="flex space-x-4">
+                  <a href="privacyPolicy.html" class="hover:text-gray-700">Privacy Policy</a>
+                </div>
+              </footer>
+              
+              
+  <script src="js/script.js"></script>
+<!-- swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</body>
+</html>

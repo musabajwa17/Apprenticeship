@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>The Aspiring Legal Network</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+ <!--//////////////////////// navbar ///////////////////////-->
+ <nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 w-auto" />
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <!-- More Dropdown -->
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+                <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+   
+    
+    <!-- Desktop Buttons -->
+    <div class="hidden md:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <!-- Mobile Dropdown (More) -->
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <!-- Mobile Buttons -->
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-white">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-white">About Us</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Application Tracker</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Law Firm Profiles</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Events</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Mock Interview</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">FAQs</a>
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-white font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+     <!-- /////////////////////// section /////////////////-->
+      <!-- teams section -->
+          <div class="max-w-6xl mx-auto px-4 py-8">
+  <div class="flex flex-col items-center justify-center">
+    <h2 class="text-3xl font-bold mb-4 text-center">Meet Our Team</h2>
+    <p class="text-gray-600 mb-3 font-bold">Built by People Who’ve Been There</p>
+    <p class="text-gray-600 mb-6 text-center max-w-xl text-lg">"We’re a team of legal professionals, aspiring apprentices, and career advisors who understand what it’s like to start out in law. We’ve brought our experiences together to create tools, resources, and advice that are genuinely useful—because we’ve been through the process ourselves."</p>
+    <img src="assets/team-section.jpeg" alt="Our Team" class="w-full rounded-2xl shadow-lg max-w-3xl">
+  </div>
+</div>
+ <!-- cards section -->
+      <section class="py-12">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 text-center">
+            <div class="bg-white rounded-2xl border border-gray-300 p-6">             
+               <img src="assets/ctq.jpg" alt="Image 1" class="mx-auto mb-4 w-20 h-20 object-cover rounded-full">
+              <h3 class="text-lg font-semibold mb-1">1,000+</h3>
+              <p class="text-gray-600 text-sm">Opportunities Created.</p>
+            </div>
+      
+            <div class="bg-white rounded-2xl border border-gray-300 p-6">             
+              <img src="assets/ctr.jpg" alt="Image 2" class="mx-auto mb-4 w-20 h-20 object-cover rounded-full">
+              <h3 class="text-lg font-semibold mb-1">10,000+</h3>
+              <p class="text-gray-600 text-sm">Members Supported                                     </p>
+            </div>
+      
+            <div class="bg-white rounded-2xl border border-gray-300 p-6">             
+              <img src="assets/cty.jpg" alt="Image 3" class="mx-auto mb-4 w-20 h-20 object-cover rounded-full">
+              <h3 class="text-lg font-semibold mb-1">100%</h3>
+              <p class="text-gray-600 text-sm">Satisfaction Rate.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+  <section class="bg-white">
+  <!-- Mission Section -->
+  <div class="flex flex-col md:flex-row items-center w-full">
+    <!-- Image -->
+    <div class="md:w-1/2 p-4 flex justify-center">
+      <img src="assets/founder.png" alt="Application Tracker" class="max-w-[450px] w-full h-[300px] object-cover rounded-xl shadow-md" />
+    </div>
+    <!-- Text -->
+    <div class="md:w-1/2 p-8 flex flex-col justify-center items-start text-left">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Our FOUNDER</h2>
+      <p class="text-gray-600 mb-6">
+       Hi, I’m Nathania, founder of The Aspiring Legal Network and currently a solicitor apprentice. <br> When I was in sixth form, I remember feeling lost. I wanted to explore a career in law but there <br> was no clear advice or support to help me find work experience or understand what steps to <br> take next. It was confusing, overwhelming, and honestly quite isolating.
+      </p>
+       <p class="text-gray-600 mb-6">
+That is why I decided to create this community. I wanted to build a space where anyone with an <br> interest in law no matter their background could find practical resources, real-life insights, <br> and a supportive network. My hope is that by sharing knowledge and opportunities we can <br>  help future legal professionals feel confident and prepared as they take their first steps into the <br> legal world.
+If you are interested in law or want to learn more, please join us and be part of a community <br>  that is here to support you every step of the way.
+      </p>
+    </div>
+  </div>
+
+  <!-- Vision Section -->
+  <div class="flex flex-col md:flex-row-reverse items-center w-full mt-12">
+  <!-- Image -->
+  <div class="md:w-1/2 p-0 md:mr-16 flex justify-center">
+    <img src="assets/feature.png" alt="Law Firm Profiles" class="max-w-[450px] w-full md:h-[300px] h-auto object-cover rounded-xl shadow-md" />
+  </div>
+  <!-- Text -->
+  <div class="md:w-1/2 md:ml-16 p-8 flex flex-col justify-center items-start text-left">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">JOIN US</h2>
+    <p class="text-gray-600 mb-4">Whether you’re starting your legal journey or already working in the profession, there’s a place for you in our network.</p>
+    <ul class="text-gray-600 mb-6 list-disc pl-5 space-y-2">
+      <li><strong>Access practical resources –</strong> Get support on everything from applications to interviews, shaped by real legal insight.</li>
+      <li><strong>Connect with others –</strong> Meet aspiring and current legal professionals who understand the path you’re on.</li>
+      <li><strong>Discover new opportunities –</strong> Hear about events, insight days, and apprenticeship openings tailored to future lawyers.</li>
+      <li><strong>For law firms and professionals –</strong> We’re always looking to collaborate with those who want to help shape a more inclusive and informed legal profession.</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+<!--///////////////////////// cards -->
+    <section class="bg-white py-16 px-4 md:px-10 lg:px-20">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2 uppercase">Our Values</h2>
+    <p class="text-gray-600 mb-10">
+      The foundation of our mission to guide and grow talent.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-xl shadow p-6 text-left flex flex-col items-start" >
+        <img src="assets/access.png" alt="Simplicity First" class="mb-4 w-full h-40 object-contain" />
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Accessibility First</h3>
+        <p class="text-gray-600 text-sm">
+We believe that a career in law shouldn’t depend on who you know or where you come from. That’s why we’re focused on making guidance, opportunities, and information easy to find and simple to understand. No jargon, no gatekeeping—just clear, useful support for anyone working towards a legal career.        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-xl shadow p-6 text-left flex flex-col items-start">
+        <img src="assets/respect.png" alt="Trust & Privacy" class="mb-4 w-full h-40 object-contain" />
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Respect</h3>
+        <p class="text-gray-600 text-sm">
+We treat every member of our community with respect—whether you're just starting out or already working in the profession. That means listening without judgment, protecting your information, and creating a space where everyone feels safe, heard, and valued.        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-xl shadow p-6 text-left flex flex-col items-start">
+        <img src="assets/community.png" alt="Student-Focused" class="mb-4 w-full h-40 object-contain" />
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Community Matters</h3>
+        <p class="text-gray-600 text-sm">
+This platform isn’t just a tool — it’s a community of driven individuals working toward brighter futures. We actively listen to feedback, encourage collaboration, and improve features based on real user insights. Because together, we go further.        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+       
+        
+              <!--/////////////// social icons //////////////////-->
+              <section class=" py-12">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-800 mb-4">
+                        VISIT US ON OUR SOCIAL MEDIA PAGE
+                      </h2>
+                    <p class="text-gray-600 mb-8">Follow these points step-by-step</p>
+                  <div class="flex justify-center items-center space-x-6">
+                    <a href="#" aria-label="Facebook" class="hover:opacity-75 transition-opacity">
+                      <i class="fab fa-facebook-square text-3xl text-blue-600"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:opacity-75 transition-opacity">
+                      <i class="fab fa-twitter-square text-3xl text-blue-400"></i>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="hover:opacity-75 transition-opacity">
+                      <i class="fab fa-linkedin text-3xl text-blue-800"></i>
+                    </a>
+                  </div>
+                </div>
+              </section>
+              <!--////////////////// footer section ////////////////-->
+              <footer class="bg-[#FFDA0F] py-6">
+                <div class="container mx-auto px-4 text-center">
+                  
+                  <!-- Logo -->
+                  <div class="mb-4">
+                    <img src="assets/logo.png" alt="Aspiring Legal Network Logo" class="h-12 mx-auto">
+                  </div>
+              
+                  <!-- Navigation Links -->
+                  <nav class="mb-6">
+                    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm sm:text-base">
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Home</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Law Firm Profiles</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Ask An Apprentice</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">About Us</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Mock Interview</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">FAQs</a></li>
+                    </ul>
+                  </nav>
+              
+                  <!-- Email -->
+                  <div class="text-gray-700 text-sm mb-6">
+                    <a href="mailto:aspiringlegalnetwork@gmail.com" class="hover:text-gray-900 transition-colors">
+                      adminaspiringlegalnetwork@gmail.com
+                    </a>
+                  </div>
+              
+                  <!-- Social Icons -->
+                  <div class="flex justify-center space-x-4 sm:space-x-6 text-lg sm:text-xl text-black-700">
+                    <a href="#" aria-label="Facebook" class="hover:text-black transition-colors">
+                      <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:text-black transition-colors">
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="hover:text-black transition-colors">
+                      <i class="fab fa-youtube"></i>
+                    </a>
+                  </div>
+              
+                </div>
+              </footer>
+              <footer class="bg-white border-t border-gray-200 py-4 px-6 flex justify-between items-center text-sm text-gray-500">
+                <div>
+                  The Aspiring Legal Network | 2025
+                </div>
+                <div class="flex space-x-4">
+                  <a href="#" class="hover:text-gray-700">Privacy</a>
+                  <a href="#" class="hover:text-gray-700">Policy</a>
+                </div>
+              </footer>
+              
+              
+  <script src="js/script.js"></script>
+
+</body>
+</html>

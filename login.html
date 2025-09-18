@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>Apprenticeship Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+    <!--//////////////////////// navbar ///////////////////////-->
+<nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 w-auto" />
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <!-- More Dropdown -->
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+                <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+   
+    
+    <!-- Desktop Buttons -->
+    <div class="hidden md:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <!-- Mobile Dropdown (More) -->
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <!-- Mobile Buttons -->
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+      <!--//////////// form //////////////  -->
+      <div class="min-h-screen flex items-center justify-center ">
+        <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md border border-gray-400 rounded-[8px]">
+            <div class="flex items-center mb-6">
+                <a href="signup.html" class="text-blue-500 hover:underline mr-4">Go Back</a>
+            </div>
+            <h1 class="text-2xl font-semibold text-gray-800 mb-4">Let's get you an apprenticeship</h1>
+            <p class="text-gray-600 text-sm mb-6">Apply to thousands of jobs in one-click and track your status.</p>
+     <!-- Radio buttons -->
+     <div class="mb-4">
+      <p class="text-gray-700 font-medium mb-2">Register as:</p>
+      <div class="flex items-center gap-4">
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="registerAs" value="firm" class="text-yellow-500 focus:ring-yellow-400" />
+          <span class="text-gray-700">Firm</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="registerAs" value="apprenticeship" class="text-yellow-500 focus:ring-yellow-400" />
+          <span class="text-gray-700">Apprenticeship</span>
+        </label>
+      </div>
+    </div>
+
+            <!-- Email Input -->
+            <div class="mb-4">
+                <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            </div>
+    
+            <!-- Password Input -->
+            <div class="mb-6">
+                <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                <div class="relative">
+                    <input type="password" id="password" placeholder="Enter your password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer" id="togglePassword">
+                        <svg id="togglePasswordIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye text-gray-400 hover:text-gray-600 transition-colors">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                </div>
+                <a href="#" class="inline-block align-baseline text-sm text-blue-500 hover:text-blue-800 mt-2">Forgot password?</a>
+            </div>
+      <!-- Continue with Google -->
+      <button class="bg-[#FFDA0F] hover:bg-yellow-600 text-gray-900 font-semibold rounded-md py-2 px-4 w-full flex items-center justify-center mb-4 transition-colors duration-200">
+        <i class="fab fa-google mr-2"></i>
+        Continue with Google
+      </button>
+            <!-- Continue Button -->
+            <button class="bg-[#FFDA0F] hover:bg-yellow-600 text-gray-900 font-semibold rounded-md py-2 px-4 w-full focus:outline-none focus:shadow-outline transition-colors duration-200">
+                Continue
+            </button>
+    
+            <!-- Sign Up Link -->
+            <p class="text-gray-500 text-xs mt-4 text-center">Don't have an account? <a href="signup.html" class="text-blue-500 hover:underline">Register</a></p>
+        </div>
+    </div>
+                  
+              
+  <script src="js/script.js"></script>
+  <script src="js/login.js"></script>
+
+</body>
+</html>

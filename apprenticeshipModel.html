@@ -1,0 +1,51 @@
+<!-- modal.html -->
+<div id="apprenticeship-modal" class="fixed inset-0 bg-gray-200 bg-opacity-50 flex items-center justify-center z-50 hidden p-4">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-black text-3xl font-bold">&times;</button>
+  
+      <!-- Modal Heading -->
+      <h2 class="text-2xl font-bold mb-6 text-center">Add New Apprenticeship</h2>
+  
+      <!-- Form -->
+      <form class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Job Title</label>
+          <input type="text" placeholder="Enter job title" class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+  
+        <div>
+          <label class="block text-sm font-semibold mb-1">Company Name</label>
+          <input type="text" placeholder="Enter company name" class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+  
+        <div>
+          <label class="block text-sm font-semibold mb-1">Location</label>
+          <input type="text" placeholder="Enter location" class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+  
+        <div>
+          <label class="block text-sm font-semibold mb-1">Salary</label>
+          <input type="text" placeholder="Enter salary" class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+  
+        <div>
+          <label class="block text-sm font-semibold mb-1">Status</label>
+          <select class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+            <option value="">Select status</option>
+            <option value="open">Applied</option>
+            <option value="closed">Applying</option>
+            <option value="closed">Interview</option>
+            <option value="closed">Offer</option>
+            <option value="closed">Assessment Center</option>
+
+          </select>
+        </div>
+  
+        <button type="submit" class="bg-[#FFDA0F] hover:bg-yellow-400 text-black font-semibold px-4 py-2 rounded-md w-full transition-all">
+          Submit
+        </button>
+      </form>
+    </div>
+  </div>
+  

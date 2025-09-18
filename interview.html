@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>The Aspiring Legal Network</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+ <!--//////////////////////// navbar ///////////////////////-->
+ <nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 w-auto" />
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <!-- More Dropdown -->
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+                <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+   
+    
+    <!-- Desktop Buttons -->
+    <div class="hidden md:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Signup</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <!-- Mobile Dropdown (More) -->
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <!-- Mobile Buttons -->
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Signup</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-white">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-white">About Us</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Application Tracker</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Law Firm Profiles</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Events</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">Mock Interview</a>
+    <a href="#" class="block py-2 text-lg hover:text-white">FAQs</a>
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-white font-medium">Signup</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+    <!-- ///////////////////////main section /////////////////-->
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="text-center space-y-2">
+    <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-wide">MOCK INTERVIEW</h1>
+    <h2 class="text-sm sm:text-base md:text-lg uppercase text-gray-700 font-medium tracking-widest">
+      The Aspiring Legal Network
+    </h2>
+  </div>
+
+  <div class="text-left mt-8 space-y-5 text-xs sm:text-sm md:text-base leading-relaxed">
+    <p>
+      Here’s what you can expect from the mock interview session with current solicitor apprentices:
+    </p>
+
+    <div>
+        <span class="font-semibold text-sm sm:text-base md:text-lg">Introduction:</span>
+        <span>
+        We’ll kick things off with a quick introduction. You’ll get to meet the apprentices, hear about their journeys, and learn a bit about their backgrounds.
+      </span>
+    </div>
+
+    <div>
+      <span class="font-semibold text-sm sm:text-base md:text-lg">Mock Interview:</span>
+      <span>
+        Next, you’ll dive into a mock interview that we aim to mirror to a real solicitor apprenticeship interview. Expect questions that probe your motivations, skills, and understanding of the legal field.
+      </span>
+    </div>
+
+    <div>
+      <spanclass="font-semibold text-sm sm:text-base md:text-lg">Feedback Session:</span>
+      <span>
+        After the interview, the apprentices will give you some constructive feedback. They’ll point out what you did well and offer tips on areas where you can improve.
+      </span>
+    </div>
+
+    <div>
+      <span class="font-semibold text-sm sm:text-base md:text-lg">Important Scheduling Information:</span>
+      <span>
+        Unfortunately, we cannot guarantee specific timeslots for the interviews but hope to work to your availability. If you are unable to attend your agreed slot without prior notification, or if you do not attend, you will not be allowed to participate in any future Aspiring Legal Network events.
+      </span>
+    </div>
+
+    <p class="font-semibold text-sm sm:text-base md:text-lg">Interviews will be held online.</p>
+  </div>
+</div>
+    <!-- form section -->
+    <form id="apprenticeshipForm" class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block font-semibold mb-1">Name<span class="text-red-500">*</span></label>
+            <input type="text" id="name" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+          </div>
+      
+          <div>
+            <label class="block font-semibold mb-1">Email Address<span class="text-red-500">*</span></label>
+            <input type="email" id="email" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+          </div>
+      
+          <div>
+            <label class="block font-semibold mb-1">Contact Number<span class="text-red-500">*</span></label>
+            <input type="tel" id="contact" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+          </div>
+      
+          <div>
+            <label class="block font-semibold mb-1">Age<span class="text-red-500">*</span></label>
+            <input type="number" id="age" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+          </div>
+        </div>
+      
+        <div>
+          <p class="font-semibold mb-2">Have you applied for a legal apprenticeship starting in 2025?<span class="text-red-500">*</span></p>
+          <label class="inline-flex items-center mr-4">
+            <input type="radio" name="applied" value="yes" required class="text-yellow-400">
+            <span class="ml-2">Yes</span>
+          </label>
+          <label class="inline-flex items-center">
+            <input type="radio" name="applied" value="no" class="text-yellow-400">
+            <span class="ml-2">No</span>
+          </label>
+        </div>
+      
+        <div>
+          <p class="font-semibold mb-2">Preferred Time Slot<span class="text-red-500">*</span></p>
+          <p class="text-sm mb-1 text-gray-600">Mock interviews are held on weekends (Saturday/Sunday).</p>
+          <div class="flex flex-wrap gap-4">
+            <label><input type="radio" name="slot" value="10AM" required> 10AM</label>
+            <label><input type="radio" name="slot" value="11AM"> 11AM</label>
+            <label><input type="radio" name="slot" value="12AM"> 12AM</label>
+            <label><input type="radio" name="slot" value="01PM"> 01PM</label>
+            <label><input type="radio" name="slot" value="02PM"> 02PM</label>
+          </div>
+        </div>
+      
+        <div>
+          <label class="font-semibold">What motivates you to apply for a solicitor apprenticeship?<span class="text-red-500">**</span> <span class="text-sm text-gray-500">(less than 150 words)</span></label>
+          <textarea id="motivation" required rows="5" class="w-full mt-2 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+        </div>
+      
+        <div class="text-center">
+          <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 px-6 rounded-full transition">
+            Submit
+          </button>
+        </div>
+      </form>
+      
+<!--////////////////// footer section ////////////////-->
+    <footer class="bg-[#FFDA0F] py-6">
+        <div class="container mx-auto px-4 text-center">
+                  
+        <!-- Logo -->
+                <div class="mb-4">
+                    <img src="assets/logo.png" alt="Aspiring Legal Network Logo" class="h-12 mx-auto">
+                  </div>
+              
+                  <!-- Navigation Links -->
+                  <nav class="mb-6">
+                    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm sm:text-base">
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Home</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Law Firm Profiles</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Ask An Apprentice</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">About Us</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Mock Interview</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">FAQs</a></li>
+                    </ul>
+                  </nav>
+              
+                  <!-- Email -->
+                  <div class="text-gray-700 text-sm mb-6">
+                    <a href="mailto:aspiringlegalnetwork@gmail.com" class="hover:text-gray-900 transition-colors">
+                      aspiringlegalnetwork@gmail.com
+                    </a>
+                  </div>
+              
+                  <!-- Social Icons -->
+                  <div class="flex justify-center space-x-4 sm:space-x-6 text-lg sm:text-xl text-black-700">
+                    <a href="#" aria-label="Facebook" class="hover:text-black transition-colors">
+                      <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:text-black transition-colors">
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="hover:text-black transition-colors">
+                      <i class="fab fa-youtube"></i>
+                    </a>
+                  </div>
+              
+                </div>
+              </footer>
+              <footer class="bg-white border-t border-gray-200 py-4 px-6 flex justify-between items-center text-sm text-gray-500">
+                <div>
+                  The Aspiring Legal Network | 2025
+                </div>
+                <div class="flex space-x-4">
+                  <a href="#" class="hover:text-gray-700">Privacy</a>
+                  <a href="#" class="hover:text-gray-700">Policy</a>
+                </div>
+              </footer>
+              
+              
+  <script src="js/script.js"></script>
+  <script src="js/interview.js"></script>
+
+
+</body>
+</html>

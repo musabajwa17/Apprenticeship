@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>The Aspiring Legal Network</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+ <!--//////////////////////// navbar ///////////////////////-->
+<nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 w-auto" />
+    </div>
+
+    <!--======================= Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <!--================= More Dropdown -->
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+                <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+   
+    
+    <!--==================== Desktop Buttons -->
+    <div class="hidden md:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <!--==================== Mobile Menu Button -->
+    <div class="md:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <!--===================== Mobile Dropdown (More) -->
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <!--======================= Mobile Buttons -->
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+  <!--/////////////////////////// events content///////////////////////// -->
+
+  <div class="container mx-auto px-4 py-8 max-w-6xl">
+    <!-- Events Header -->
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Events</h1>
+    </div>
+
+    <!-- Events Navigation and Filter -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 space-y-4 md:space-y-0">
+        <!-- Tabs Navigation -->
+        <div class="flex space-x-4 bg-yellow-100 rounded-md p-1">
+            <button id="upcoming-tab" class="px-4 py-2 rounded-md text-gray-700 hover:bg-yellow-200 transition duration-300">Upcoming Events</button>
+            <button id="recent-tab" class="px-4 py-2 rounded-md bg-yellow-400 text-white font-medium hover:bg-yellow-500 transition duration-300">Recent Events</button>
+        </div>
+        
+        <!-- Filter Button -->
+        <div class="relative">
+            <button id="filter-button" class="flex items-center space-x-2 bg-white px-4 py-2 rounded-md shadow-sm hover:shadow">
+                <span>Filter</span>
+                <i class="fa-solid fa-bars-staggered"></i>            </button>
+            <!-- Filter Dropdown (Hidden by default) -->
+            <div id="filter-dropdown" class="hidden absolute right-0 sm:left-1/2 sm:transform sm:-translate-x-1/2 mt-2  w-48 max-w-[90vw] bg-white rounded-md shadow-lg z-10">
+                <div class="py-2 px-3">
+                    <div class="mb-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+                        <select class="w-full p-2 border rounded-md text-sm">
+                            <option>All dates</option>
+                            <option>Today</option>
+                            <option>This week</option>
+                            <option>This month</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                        <select class="w-full p-2 border rounded-md text-sm">
+                            <option>All locations</option>
+                            <option>New York</option>
+                            <option>Los Angeles</option>
+                            <option>Chicago</option>
+                        </select>
+                    </div>
+                    <div class="mt-4 flex justify-between">
+                        <button class="px-3 py-1 text-sm border rounded-md hover:bg-gray-100">Reset</button>
+                        <button class="px-3 py-1 text-sm bg-yellow-400 text-white rounded-md hover:bg-yellow-500">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Grid Sections -->
+    <div id="upcoming-events" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Upcoming Event Cards -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/event.jpg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Friday, May 16 • 7:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-2">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+        
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/event.jpg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Saturday, May 17 • 8:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">Annual Food Festival</h3>
+                <p class="text-sm text-gray-600 mb-4">Central Park</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/event.jpg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Sunday, May 18 • 10:00 AM UTC</div>
+                <h3 class="font-bold text-lg mb-2">Tech Conference 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Convention Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/event.jpg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Wednesday, May 21 • 6:30 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">Summer Music Festival</h3>
+                <p class="text-sm text-gray-600 mb-4">Beach Amphitheater</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/event.jpg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Friday, May 23 • 7:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">Art Exhibition Opening</h3>
+                <p class="text-sm text-gray-600 mb-4">City Gallery</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/event.jpg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Saturday, May 24 • 2:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">Charity Fun Run</h3>
+                <p class="text-sm text-gray-600 mb-4">Riverside Park</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Events Grid (Visible by default) -->
+    <div id="recent-events" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Recent Event Cards -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/evnt.jpeg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Friday, Apr 25 • 7:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/evnt.jpeg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Saturday, Apr 19 • 8:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/evnt.jpeg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Sunday, Apr 13 • 10:00 AM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/evnt.jpeg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Wednesday, Apr 10 • 6:30 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/evnt.jpeg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Friday, Apr 5 • 7:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+            <div class="relative">
+                <img src="assets/evnt.jpeg" alt="Event" class="w-full h-48 object-cover">
+                <button class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                    <i class="fas fa-share-alt text-gray-600"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="text-xs text-gray-500 mb-2">Saturday, Apr 1 • 2:00 PM UTC</div>
+                <h3 class="font-bold text-lg mb-2">City Marathon 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Downtown City Center</p>
+                <p class="text-sm text-gray-500">Join us for an exciting marathon through the heart of the city! Whether you're running or cheering, it's an event for all.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+              <!--////////////////// footer section ////////////////-->
+              <footer class="bg-[#FFDA0F] py-6">
+                <div class="container mx-auto px-4 text-center">
+                  
+                  <!-- Logo -->
+                  <div class="mb-4">
+                    <img src="assets/logo.png" alt="Aspiring Legal Network Logo" class="h-12 mx-auto">
+                  </div>
+              
+                  <!-- Navigation Links -->
+                  <nav class="mb-6">
+                    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm sm:text-base">
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Home</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Law Firm Profiles</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Ask An Apprentice</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">About Us</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Mock Interview</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">FAQs</a></li>
+                    </ul>
+                  </nav>
+              
+                  <!-- Email -->
+                  <div class="text-gray-700 text-sm mb-6">
+                    <a href="mailto:aspiringlegalnetwork@gmail.com" class="hover:text-gray-900 transition-colors">
+                      aspiringlegalnetwork@gmail.com
+                    </a>
+                  </div>
+              
+                  <!-- Social Icons -->
+                  <div class="flex justify-center space-x-4 sm:space-x-6 text-lg sm:text-xl text-black-700">
+                    <a href="#" aria-label="Facebook" class="hover:text-black transition-colors">
+                      <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:text-black transition-colors">
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="hover:text-black transition-colors">
+                      <i class="fab fa-youtube"></i>
+                    </a>
+                  </div>
+              
+                </div>
+              </footer>
+              
+              <footer class="bg-white border-t border-gray-200 py-4 px-6 flex justify-between items-center text-sm text-gray-500">
+                <div>
+                  The Aspiring Legal Network | 2025
+                </div>
+                <div class="flex space-x-4">
+                  <a href="#" class="hover:text-gray-700">Privacy</a>
+                  <a href="#" class="hover:text-gray-700">Policy</a>
+                </div>
+              </footer>
+              
+              
+  <script src="js/script.js"></script>
+   <script src="js/events.js"></script>
+</body>
+</html>

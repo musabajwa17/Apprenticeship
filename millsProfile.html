@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <title>The Aspiring Legal Network</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+ <!--//////////////////////// navbar ///////////////////////-->
+<nav class="px-4 py-3" style="background-color: #FFDA0F;">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <img src="assets/logo.png" alt="Logo" class="h-16 w-auto" />
+    </div>
+
+    <!--======================= Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-medium text-lg items-center">
+      <li><a href="index.html" class="nav-link relative hover:text-black">Home</a></li>
+      <li><a href="about.html" class="nav-link relative hover:text-black">About Us</a></li>
+      <li><a href="tracker.html" class="nav-link relative hover:text-black">Application Tracker</a></li>
+      <li><a href="lawProfiles.html" class="nav-link relative hover:text-black">Law Firm Profiles</a></li>
+      <li><a href="events.html" class="nav-link relative hover:text-black">Events</a></li>
+      <li><a href="interview.html" class="nav-link relative hover:text-black">Mock Interview</a></li>
+
+      <!--================= More Dropdown -->
+      <li class="relative group">
+        <button id="moreToggle" class="nav-link hover:text-black flex items-center">
+          More <i class="fas fa-chevron-down ml-1 text-sm"></i>
+        </button>
+                <ul id="moreDropdown"class="absolute hidden group-hover:block mt-2 bg-white shadow-lg rounded-md text-black text-base min-w-max z-10">
+          <li><a href="contact.html" class="block px-4 py-2 hover:bg-yellow-400">Contact Us</a></li>
+          <li><a href="faqs.html" class="block px-4 py-2 hover:bg-yellow-400">FAQs</a></li>
+        </ul>
+      </li>
+    </ul>
+   
+    
+    <!--==================== Desktop Buttons -->
+    <div class="hidden md:flex items-center space-x-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+
+    <!--==================== Mobile Menu Button -->
+    <div class="md:hidden flex items-center">
+      <button id="menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 text-center text-black font-medium transition-all duration-300 ease-in-out transform scale-95">
+    <a href="index.html" class="block py-2 text-lg hover:text-black">Home</a>
+    <a href="about.html" class="block py-2 text-lg hover:text-black">About Us</a>
+    <a href="tracker.html" class="block py-2 text-lg hover:text-black">Application Tracker</a>
+    <a href="lawProfiles.html" class="block py-2 text-lg hover:text-black">Law Firm Profiles</a>
+    <a href="events.html" class="block py-2 text-lg hover:text-black">Events</a>
+    <a href="interview.html" class="block py-2 text-lg hover:text-black">Mock Interview</a>
+
+    <!--===================== Mobile Dropdown (More) -->
+    <div class="block">
+      <button onclick="toggleDropdown()" class="w-full py-2 text-lg focus:outline-none"> More <i class="fas fa-chevron-down ml-1 text-sm"></i> </button>
+      <div id="mobile-dropdown" class="hidden">
+        <a href="contact.html" class="block py-2 text-base hover:text-black">Contact Us</a>
+        <a href="faqs.html" class="block py-2 text-base hover:text-black">FAQs</a>
+      </div>
+    </div>
+
+    <!--======================= Mobile Buttons -->
+    <div class="pt-2 flex justify-center gap-4">
+      <a href="signup.html" class="text-black hover:text-black font-medium">Register</a>
+      <a href="login.html" class="border border-black px-4 py-1 rounded-full hover:bg-yellow-200 transition">Login</a>
+    </div>
+  </div>
+</nav>
+  <!--/////////////////////////// profiles content///////////////////////// -->
+  <!-- Carousel Section - Start -->
+<section class="w-full py-12 ">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Mills & Reeve Firm Profile</h2>
+        
+        <div class="relative w-full mb-12">
+            <!-- Carousel Container -->
+            <div id="carousel-container" class="flex overflow-x-hidden gap-4 pb-6 scroll-smooth">
+                <!-- Carousel Items -->
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/mills.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m1.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m2.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m3.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m4.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m5.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m6.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                <div class="carousel-item flex-shrink-0 p-2 w-full md:w-1/3">
+                    <div class="w-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                        <img src="assets/m7.png" alt="Lawyer 1" class="w-full aspect-[3/3] object-cover" />
+                      </div>
+                </div>
+                
+               
+                
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-6">
+                <button id="prev-btn" class="bg-[#FFDA0F] hover:bg-yellow-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-opacity-50">
+                    Previous
+                </button>
+                
+                <!-- Indicators -->
+                <div id="indicators" class="flex items-center space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-[#FFDA0F]" data-index="0"></button>
+                    <button class="w-3 h-3 rounded-full bg-yellow-300" data-index="1"></button>
+                    <button class="w-3 h-3 rounded-full bg-yellow-300" data-index="2"></button>
+                </div>
+                
+                <button id="next-btn" class="bg-[#FFDA0F] hover:bg-yellow-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-opacity-50">
+                    Next
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+              <!--////////////////// footer section ////////////////-->
+              <footer class="bg-[#FFDA0F] py-6">
+                <div class="container mx-auto px-4 text-center">
+                  
+                  <!-- Logo -->
+                  <div class="mb-4">
+                    <img src="assets/logo.png" alt="Aspiring Legal Network Logo" class="h-12 mx-auto">
+                  </div>
+              
+                  <!-- Navigation Links -->
+                  <nav class="mb-6">
+                    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm sm:text-base">
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Home</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Law Firm Profiles</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Ask An Apprentice</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">About Us</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">Mock Interview</a></li>
+                      <li><a href="#" class="text-gray-700 hover:text-gray-900 transition-colors">FAQs</a></li>
+                    </ul>
+                  </nav>
+              
+                  <!-- Email -->
+                  <div class="text-gray-700 text-sm mb-6">
+                    <a href="mailto:aspiringlegalnetwork@gmail.com" class="hover:text-gray-900 transition-colors">
+                      aspiringlegalnetwork@gmail.com
+                    </a>
+                  </div>
+              
+                  <!-- Social Icons -->
+                  <div class="flex justify-center space-x-4 sm:space-x-6 text-lg sm:text-xl text-black-700">
+                    <a href="#" aria-label="Facebook" class="hover:text-black transition-colors">
+                      <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="hover:text-black transition-colors">
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="hover:text-black transition-colors">
+                      <i class="fab fa-youtube"></i>
+                    </a>
+                  </div>
+              
+                </div>
+              </footer>
+              
+              <footer class="bg-white border-t border-gray-200 py-4 px-6 flex justify-between items-center text-sm text-gray-500">
+                <div>
+                  The Aspiring Legal Network | 2025
+                </div>
+                <div class="flex space-x-4">
+                  <a href="#" class="hover:text-gray-700">Privacy</a>
+                  <a href="#" class="hover:text-gray-700">Policy</a>
+                </div>
+              </footer>
+              
+              
+  <script src="js/script.js"></script>
+  <script src="js/profiles.js"></script>
+
+</body>
+</html>

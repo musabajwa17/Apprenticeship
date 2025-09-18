@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Neuton:ital,wght@0,200;0,300;0,400;0,700;0,800;1,400&display=swap');
+body {
+    font-family: "Neuton", serif;
+}
+/* Basic styling for nav-link */
+.nav-link {
+  position: relative;
+}
+
+/* Active state styling */
+.nav-link.active {
+  font-weight: bold; 
+}
+
+.nav-link.active::after {
+  content: ''; 
+  position: absolute;
+  bottom: -4px; 
+  left: 0;
+  width: 100%; 
+  height: 2px; 
+  background-color: black; 
+}
+
+#registerButton {
+  transition: opacity 0.3s;
+}
+@media (min-width: 640px) {
+  .sm\:-translate-x-1\/2 {
+      --tw-translate-x: 212%;
+      transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+}
+@media (max-width:430px){
+  #filter-dropdown {
+    margin-right: -101px;
+  }
+}
+
+
+
+
